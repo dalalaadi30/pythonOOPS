@@ -4,7 +4,7 @@ class chatbook:
     def __init__(self):
         self.username = ''
         self.password = ''
-        self.loggedin = False
+        self.loggedIn = False
         self.menu()                   # calling the function in the constructor 
 
     # defining a method
@@ -16,19 +16,65 @@ class chatbook:
                     4. Press 4 to Message a Friend
                     5. Press any other key to EXIT.
                            -> """)
-        
+    
+    # conditions and logic of the above method    
         if user_input == "1":
-            pass
+            self.signup()                  # calling of function(condition) 1
         elif user_input == "2":
-            pass
+            self.signin()                  # calling of function(condition) 2 
         elif user_input == "3":
-            pass
+            self.post()                    # calling of function(condition) 3
         elif user_input == "4":
-            pass
+            self.message()                 # calling of function(condition) 4
         else:
             exit()
 
-# creation of an object
-obJ = chatbook()            
+    # Condition 1 logic building
+    def signup(self):
+        email = input("Enter your Email Here: ")
+        pwd = input("Make your Password Here: ")
+        self.username = email
+        self.password = pwd
+        print("You have signed up successfully!!")
+        print("\n")
+        self.menu()
 
-                           
+    # Condition 2 logic building
+    def signin(self):
+        if self.username == '' and self.password == '' :
+            print("Please sign up using 1")
+        else:
+            uname = input("Enter your Username here: ")
+            pwd_1 = input("Enter Your Password here: ")
+            
+            if self.username == uname and self.password == pwd_1:
+                print("You have signed In successfully!!")
+                self.loggedIn = True
+            else:
+                print("Please input correct credentials")
+        print("\n")
+        self.menu()
+
+    # Condition 3 logic building
+    def post(self):
+        if self.loggedIn == True:
+            txt = input("Write Your input here: ")
+            print(f"Following content has been posted")
+        else:
+            print("First go to steps 1 and 2")
+        print("\n")
+        self.menu()
+
+    # Condition 4 logic building
+    def message(self):
+        if self.loggedIn == True:
+            msg = input("Write you message here: ")
+            frd = input("To whome you want to send the message: ")
+            print(f"Congratulations, your message has be delivered to {frd}")
+        else:
+            print("First go to steps 1 and 2")
+        print("\n")
+        self.menu()    
+    
+# creation of an object
+obJ = chatbook()                          
