@@ -1,11 +1,26 @@
 # initiate the class
 class chatbook:
+    
+    # defining a static variable outside the attributes
+    __user_id = 0  
+    
     # defining the attributes of the class
     def __init__(self):
+        self.id = chatbook.__user_id   # Accessing the static variable using class
+        chatbook.__user_id += 1        # Condition to the above static varible (now attribute)  
+        self.__name = 'Default User'   # This attribute is hidden - ENCAPSULATION
         self.username = ''
         self.password = ''
         self.loggedIn = False
-        self.menu()                   # calling the function in the constructor 
+        #self.menu()                   # calling the function in the constructor 
+
+    # defining the getter function
+    def get_name(self):
+        return self.__name
+
+    # defining the setter function
+    def set_name(self, value):
+        self.__name = value
 
     # defining a method
     def menu(self):
